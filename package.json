@@ -1,12 +1,13 @@
 {
-  "name": "hello-world-cli",
-  "version": "1.0.0",
+  "name": "psweb",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "bun src/index.ts",
-    "dev": "bun src/index.ts",
-    "build": "bun build src/index.ts --target=bun --outdir=dist",
+    "start": "bun src/server.ts",
+    "dev": "bun src/server.ts",
+    "setup:pwsh": "bash scripts/install-pwsh.sh",
+    "build": "bun build src/server.ts --target=bun --outdir=dist",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

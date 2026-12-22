@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="psweb-token" content="__PSWEB_TOKEN__">
+  <meta name="psweb-preview-origin" content="__PSWEB_PREVIEW_ORIGIN__">
+  <meta name="psweb-preview-mode" content="__PSWEB_PREVIEW_MODE__">
+  <title>PSWeb — real PowerShell coding studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23012456'/%3E%3Ctext x='5' y='22' font-family='Consolas,monospace' font-size='16' font-weight='700' fill='%23f9f1a5'%3EPS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <div class="titlebar-brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">PowerShell Web</span>
+        <span class="brand-tag">real PowerShell · AI builder</span>
+      </div>
+      <div class="titlebar-tab" aria-hidden="true"><span class="ps-badge">PS</span><span id="title-shell-tab">PowerShell</span></div>
+      <div class="titlebar-hint">Real commands · real files · AI helper</div>
+    </header>
+
+    <div id="workspace">
+      <aside id="sidebar" aria-label="File explorer">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Explorer</span>
+          <div class="sidebar-actions">
+            <button class="icon-btn" id="btn-new-file" type="button" title="New file" aria-label="New file">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-new-folder" type="button" title="New folder" aria-label="New folder">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v7.6h-13z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 7.2v3.8M6.1 9.1h3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-collapse" type="button" title="Collapse all folders" aria-label="Collapse all folders">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4.5 5.7 8 2.2l3.5 3.5M4.5 10.3 8 13.8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="file-tree" class="file-tree" role="tree" aria-label="Files"></div>
+        <div class="sidebar-footer"><span class="dot" id="workspace-dot"></span><span id="sidebar-foot-text">Real files in workspace</span></div>
+      </aside>
+
+      <main id="main">
+        <div id="top-area">
+          <section id="editor-pane" aria-label="Code editor">
+            <div id="tab-bar" class="tab-bar" role="tablist"></div>
+            <div id="editor-toolbar">
+              <span id="editor-path" class="editor-path">No file open</span>
+              <div class="editor-actions">
+                <span id="save-state" class="save-state"></span>
+                <button class="btn ghost fix-btn" id="btn-autofix" type="button" disabled title="Auto-correct common code problems (Ctrl+Shift+F)">
+                  Auto-fix
+                </button>
+                <button class="btn run-btn" id="btn-run" type="button" disabled title="Preview HTML or run the code file (Ctrl+Enter)">
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg>
+                  Run
+                </button>
+              </div>
+            </div>
+            <div id="diagnostics" class="diagnostics" hidden>
+              <span id="diagnostics-text" class="diagnostics-text"></span>
+              <button class="btn ghost diag-btn" id="btn-fix-ai" type="button" title="Ask the AI helper to fix these problems">Fix with AI</button>
+            </div>
+            <div id="editor-wrap">
+              <div id="editor-empty" class="editor-empty">
+                <div class="empty-mark" aria-hidden="true">&gt;_</div>
+                <h1>Start building</h1>
+                <p>Open a real file from the Explorer, or ask the AI Assistant to make an app.<br>Type <code>help</code> in the terminal to see real PowerShell tips.</p>
+                <div class="empty-actions">
+                  <button class="btn primary" id="btn-empty-demo" type="button">Open hello-world demo</button>
+                  <button class="btn ghost" id="btn-empty-new" type="button">New file</button>
+                  <button class="btn ghost" id="btn-empty-ai" type="button">Ask AI to build</button>
+                </div>
+                <p class="empty-tip">Tip: <code>run hello.py</code> runs real Python in the terminal. <code>run hello-world/index.html</code> opens the page preview. Auto-fix checks your code as you type.</p>
+              </div>
+              <div id="editor-body" class="editor-body" hidden>
+                <div id="gutter" class="editor-gutter" aria-hidden="true"></div>
+                <div id="code-area" class="code-area">
+                  <pre id="highlight" class="code-highlight" aria-hidden="true"></pre>
+                  <textarea id="code-input" class="code-input" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="preview-pane" class="preview-pane" aria-label="Preview" hidden>
+            <div class="pane-header">
+              <span class="pane-title">Preview</span>
+              <span id="preview-path" class="preview-path"></span>
+              <div class="pane-actions">
+                <button class="icon-btn" id="btn-preview-refresh" type="button" title="Run again" aria-label="Run again">
+                  <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M12.8 8a4.8 4.8 0 1 1-1.4-3.4M13 2.3v3.1h-3.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="icon-btn" id="btn-preview-close" type="button" title="Close preview" aria-label="Close preview">
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <!-- Previews never share the PSWeb origin. Origin mode uses a second port
+                 (PREVIEW_PORT / PREVIEW_ORIGIN). Sandbox mode uses an opaque origin on
+                 /ws with a private localStorage shim. Both block app storage and APIs. -->
+            <iframe id="preview-frame" class="preview-frame" title="Preview (isolated origin)" sandbox="__PSWEB_IFRAME_SANDBOX__" referrerpolicy="no-referrer"></iframe>
+          </section>
+        </div>
+
+        <div id="terminal-resizer" class="terminal-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize terminal" title="Drag to resize terminal"></div>
+
+        <section id="terminal-pane" class="terminal-pane" aria-label="Terminal">
+          <div class="pane-header terminal-header">
+            <div class="term-tab"><span class="ps-badge">PS</span><span id="term-shell-name">PowerShell</span></div>
+            <div class="pane-actions">
+              <span id="term-activity" class="term-activity" hidden>running…</span>
+              <button class="icon-btn" id="btn-term-clear" type="button" title="Clear terminal (Ctrl+L)" aria-label="Clear terminal">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 4.5h11M6.2 4.5V3h3.6v1.5M4.2 4.5l.7 8.7h6.2l.7-8.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="terminal" class="terminal" tabindex="-1">
+            <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+            <div class="terminal-input-row">
+              <span id="terminal-prompt" class="term-prompt"></span>
+              <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command">
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside id="ai-pane" class="ai-pane" aria-label="AI assistant">
+        <div class="pane-header ai-header">
+          <span class="ai-mark" aria-hidden="true">✦</span>
+          <span class="pane-title">AI Assistant</span>
+          <span id="ai-status" class="ai-status">Setup</span>
+          <div class="pane-actions">
+            <button class="icon-btn" id="btn-ai-new" type="button" title="New chat" aria-label="New chat">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-ai-settings" type="button" title="AI settings" aria-label="AI settings">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="ai-setup" class="ai-setup" hidden>
+          <div class="ai-setup-icon" aria-hidden="true">✦</div>
+          <h2>Your coding partner is ready to help</h2>
+          <p>Add an AI provider key to build apps, explain code and fix errors. You can also set a server key.</p>
+          <button id="btn-ai-open-settings" class="btn primary" type="button">Open AI settings</button>
+          <p class="ai-setup-note">Keys typed here stay in this browser tab. Previews run on a separate origin and cannot read them.</p>
+        </div>
+        <div id="ai-messages" class="ai-messages" aria-live="polite"></div>
+        <div id="ai-suggestions" class="ai-suggestions" aria-label="Things to try">
+          <button type="button" class="ai-chip" data-prompt="Build a polished todo app with index.html, styles.css and app.js in a new folder called todo-app. Save tasks in localStorage. Make it friendly and responsive.">Build a todo app</button>
+          <button type="button" class="ai-chip" data-prompt="Build a working calculator app in a new folder called calculator with index.html, styles.css and app.js. Use big buttons and keyboard support.">Build a calculator</button>
+          <button type="button" class="ai-chip" data-prompt="Explain this file in simple English. Tell me what it does and how I can make it better.">Explain this file</button>
+          <button type="button" class="ai-chip" data-prompt="Find and fix the problems in the active file. Explain what was wrong in simple words.">Fix my code</button>
+        </div>
+        <form id="ai-form" class="ai-form">
+          <textarea id="ai-input" class="ai-input" rows="2" placeholder="Ask for help, or describe an app to build…" aria-label="Message to AI assistant"></textarea>
+          <div class="ai-form-row">
+            <label class="ai-auto"><input type="checkbox" id="ai-auto-apply" checked><span>Auto-apply file changes</span></label>
+            <button id="ai-send" class="btn primary ai-send" type="submit">Send</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <footer id="statusbar">
+      <div class="status-left">
+        <span class="status-brand">PSWeb 2.0</span>
+        <span id="status-file" class="status-item status-file">No file open</span>
+      </div>
+      <div class="status-right">
+        <span id="status-pos" class="status-item"></span>
+        <span id="status-lang" class="status-item">—</span>
+        <span class="status-sep"></span>
+        <button class="status-btn on" id="btn-toggle-ai" type="button" title="Show or hide the AI Assistant">AI</button>
+        <button class="status-btn" id="btn-toggle-preview" type="button" title="Show or hide the preview">Preview</button>
+        <button class="status-btn on" id="btn-toggle-terminal" type="button" title="Show or hide the terminal">Terminal</button>
+        <button class="status-btn on" id="btn-toggle-sidebar" type="button" title="Show or hide the Explorer">Explorer</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="ai-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+      <div class="modal-header">
+        <h2 id="ai-modal-title">AI settings</h2>
+        <button class="icon-btn" id="btn-ai-modal-close" type="button" title="Close" aria-label="Close settings">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form id="ai-settings-form" class="modal-body">
+        <label class="field">
+          <span>Provider</span>
+          <select id="ai-provider"></select>
+        </label>
+        <p id="ai-settings-help" class="field-help"></p>
+        <label class="field">
+          <span>Model</span>
+          <input id="ai-model" type="text" autocomplete="off" spellcheck="false" placeholder="Model name">
+        </label>
+        <label class="field" id="ai-key-row">
+          <span>API key</span>
+          <input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key">
+        </label>
+        <p id="ai-env-hint" class="field-help"></p>
+        <label class="field" id="ai-base-row">
+          <span>Base URL</span>
+          <input id="ai-base-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://...">
+        </label>
+        <p class="field-note">Keys typed here stay in this browser tab only and are sent to your provider through the PSWeb server. They are never saved to a file. For a server key, set <code>OPENAI_API_KEY</code> (or the matching provider key) in the server environment and restart PSWeb.</p>
+        <div class="ai-test-row">
+          <button class="btn ghost" id="btn-ai-test" type="button">Test connection</button>
+          <span id="ai-test-result" class="ai-test-result" role="status"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="btn-ai-cancel" type="button">Cancel</button>
+          <button class="btn primary" id="btn-ai-save" type="submit">Save settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="access-gate" class="access-gate" hidden>
+    <form id="access-form" class="access-card" autocomplete="off">
+      <div class="access-badge" aria-hidden="true">PS</div>
+      <h2>PSWeb is protected</h2>
+      <p>Type the access key for this server. The key stays in this browser tab.</p>
+      <label class="field">
+        <span>Access key</span>
+        <input id="access-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Access key">
+      </label>
+      <p id="access-error" class="access-error" role="alert"></p>
+      <button id="btn-access-unlock" class="btn primary" type="submit">Unlock PSWeb</button>
+    </form>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

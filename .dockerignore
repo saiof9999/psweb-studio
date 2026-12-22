@@ -1,0 +1,11 @@
+node_modules
+.git
+.gitignore
+dist
+workspace
+tools
+tests
+check-*.png
+.env
+.env.*
+*.log

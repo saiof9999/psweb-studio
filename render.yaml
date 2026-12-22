@@ -1,0 +1,24 @@
+# Render Blueprint for PSWeb: one free Docker web service, single-port sandbox preview.
+# Use it in Render: New > Blueprint, connect the repository that contains this file.
+# Render prompts for GEMINI_API_KEY during creation and generates PSWEB_ACCESS_KEY.
+# Free services have no persistent disk: files in /data/workspace are lost when the
+# service redeploys, restarts, or spins down after 15 idle minutes.
+services:
+  - type: web
+    name: psweb-studio-6f61
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PREVIEW_MODE
+        value: sandbox
+      - key: PSWEB_WORKSPACE
+        value: /data/workspace
+      - key: PSWEB_ACCESS_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false

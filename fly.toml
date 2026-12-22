@@ -1,0 +1,29 @@
+# Fly.io configuration for PSWeb (single-port sandbox preview, persistent workspace).
+# Change `app` to your unique Fly.io app name before deploying.
+app = "psweb-studio"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "3000"
+  PREVIEW_MODE = "sandbox"
+  PSWEB_WORKSPACE = "/data/workspace"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[mounts]]
+  source = "psweb_data"
+  destination = "/data/workspace"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
